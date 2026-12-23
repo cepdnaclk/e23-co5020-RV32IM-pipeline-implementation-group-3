@@ -26,35 +26,35 @@ python --version
 
 ## 2. Verilog HDL Workflow (`iverilog` + `vvp` + `gtkwave`)
 
-Verilog RTL files live in `src/rtl/verilog-HDL/` and testbenches live in `src/rtl/verilog-HDL/tb/`.
+> **Always run all compile and simulation commands from the repository root.**  
+> Relative paths in `$dumpfile(...)` resolve from your current working directory, so running from anywhere else will cause `.vcd` output to fail or land in the wrong folder.
+
+Verilog RTL files live in `src/rtl/verilog-HDL/`, testbenches in `src/rtl/verilog-HDL/tb/`, compiled `.vvp` files in `src/rtl/verilog-HDL/build/`, and `.vcd` waveforms in `src/rtl/verilog-HDL/waveforms/`.
 
 ### Step 1: Compile design + testbench
 
 ```powershell
-iverilog -Wall -o build_sim.vvp src/rtl/verilog-HDL/<module>.v src/rtl/verilog-HDL/tb/<module>-tb.v
+mkdir -Force src/rtl/verilog-HDL/build, src/rtl/verilog-HDL/waveforms | Out-Null
+iverilog -g2001 -Wall -o src/rtl/verilog-HDL/build/<module>-tb.vvp src/rtl/verilog-HDL/<module>.v src/rtl/verilog-HDL/tb/<module>-tb.v
 ```
 
-If your design has multiple source files (e.g., top-level CPU + submodules), list all required `.v` files:
+If your design has multiple source files (e.g., top-level CPU + submodules), list all required `.v` files (avoid `*.v` if unrelated or `sample.v` files are present).
 
-```powershell
-iverilog -Wall -o build_sim.vvp src/rtl/verilog-HDL/*.v src/rtl/verilog-HDL/tb/<top>-tb.v
-```
-
-> **Tip:** Add `-g2012` if you ever use SystemVerilog testbench constructs (`logic`, `always_comb`, etc.).
+> **Tip:** Add `-g2012` instead of `-g2001` if you use SystemVerilog testbench constructs (`logic`, `always_comb`, etc.).
 
 ### Step 2: Run the simulation
 
 ```powershell
-vvp build_sim.vvp
+vvp src/rtl/verilog-HDL/build/<module>-tb.vvp
 ```
 
 ### Step 3: View waveforms in GTKWave
 
-Make sure your Verilog testbench dumps a `.vcd` file inside an `initial` block:
+Make sure your Verilog testbench dumps its `.vcd` file into `src/rtl/verilog-HDL/waveforms/`:
 
 ```verilog
 initial begin
-    $dumpfile("wave.vcd");
+    $dumpfile("src/rtl/verilog-HDL/waveforms/<module>-tb.vcd");
     $dumpvars(0, <testbench_module_name>);
 end
 ```
@@ -62,7 +62,7 @@ end
 Then open the generated `.vcd` file:
 
 ```powershell
-gtkwave wave.vcd
+gtkwave src/rtl/verilog-HDL/waveforms/<module>-tb.vcd
 ```
 
 ---

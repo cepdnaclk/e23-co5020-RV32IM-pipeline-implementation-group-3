@@ -10,6 +10,7 @@
 *.ghw
 *.o
 build/
+waveforms/
 build_vhdl/
 
 # Python (Assembler & Test Scripts)
