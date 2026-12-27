@@ -1,0 +1,40 @@
+# Icarus Verilog & Waveform Outputs
+*.vvp
+*.vcd
+*.lxt
+*.lxt2
+*.fst
+
+# GHDL & VHDL Build Artifacts
+*.cf
+*.ghw
+*.o
+build/
+build_vhdl/
+
+# Python (Assembler & Test Scripts)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+
+# OS, Editor & Temp Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+*.bak
+*.log
+~$*
+*.drawio.bkp
+.vscode/
+.cache/
+.gemini/
+
+
+
+# My
+src/rtl/VHDL/
