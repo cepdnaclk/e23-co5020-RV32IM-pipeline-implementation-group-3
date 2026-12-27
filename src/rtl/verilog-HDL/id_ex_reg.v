@@ -1,69 +1,77 @@
-
-// id_ex_register module
-
 module id_ex_reg(
-    clk,
-    pc_in,
-    sext_imm_in,
-    rs1_val_in,
-    rs2_val_in,
-    rd_addr_in,
-    funct3_in,
-    reg_write_in,
-    ALUop_in,
-    ALUsrcA_in,
-    ALUsrcB_in,
-    WBsel_in,
-    MEMread_in,
-    MEMwrite_in,
-    Branch_in,
-    Jump_in,
-    Jalr_in,
-    pc_out,
-    sext_imm_out,
-    rs1_val_out,
-    rs2_val_out,
-    rd_addr_out,
-    funct3_out,
-    reg_write_out,
-    ALUop_out,
-    ALUsrcA_out,
-    ALUsrcB_out,
-    WBsel_out,
-    MEMread_out,
-    MEMwrite_out,
-    Branch_out,
-    Jump_out,
-    Jalr_out
+
+    input   wire        clk,
+
+    input   wire    [31:0]  pc_in,
+    input   wire    [31:0]  sext_imm_in,
+    input   wire    [31:0]  rs1_val_in,
+    input   wire    [31:0]  rs2_val_in,
+    input   wire    [4:0]   rd_addr_in,
+    input   wire    [2:0]   funct3_in,
+    input   wire            reg_write_in,
+    input   wire    [4:0]   ALUop_in,
+    input   wire            ALUsrcA_in,
+    input   wire            ALUsrcB_in,
+    input   wire            WBsel_in,
+    input   wire            MEMread_in,
+    input   wire            MEMwrite_in,
+    input   wire            Branch_in,
+    input   wire            Jump_in,
+    input   wire            Jalr_in,
+
+    output reg      [31:0]  pc_out,
+    output reg      [31:0]  sext_imm_out,
+    output reg      [31:0]  rs1_val_out,
+    output reg      [31:0]  rs2_val_out,
+    output reg      [4:0]   rd_addr_out,
+    output reg      [2:0]   funct3_out,
+    output reg              reg_write_out,
+    output reg      [4:0]   ALUop_out,
+    output reg              ALUsrcA_out,
+    output reg              ALUsrcB_out,
+    output reg              WBsel_out,
+    output reg              MEMread_out,
+    output reg              MEMwrite_out,
+    output reg              Branch_out,
+    output reg              Jump_out,
+    output reg              Jalr_out
 );
 
-input clk, reg_write_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in;
-input [31:0] pc_in, sext_imm_in, rs1_val_in, rs2_val_in;
-input [4:0] rd_addr_in, ALUop_in;
-input [2:0] funct3_in;
-
-output reg reg_write_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out;
-output reg [31:0] pc_out, sext_imm_out, rs1_val_out, rs2_val_out;
-output reg [4:0] rd_addr_out, ALUop_out;
-output reg [2:0] funct3_out;
-
 always @(posedge clk) begin
-        pc_out <= pc_in;
-        sext_imm_out <= sext_imm_in;
-        rs1_val_out <= rs1_val_in;
-        rs2_val_out <= rs2_val_in;
-        rd_addr_out <= rd_addr_in;
-        funct3_out <= funct3_in;
-        reg_write_out <= reg_write_in;
-        ALUop_out <= ALUop_in;
-        ALUsrcA_out <= ALUsrcA_in;
-        ALUsrcB_out <= ALUsrcB_in;
-        WBsel_out <= WBsel_in;
-        MEMread_out <= MEMread_in;
-        MEMwrite_out <= MEMwrite_in;
-        Branch_out <= Branch_in;
-        Jump_out <= Jump_in;
-        Jalr_out <= Jalr_in;        
+
+        // PC
+        pc_out          <= pc_in;
+
+        // Sign extended immediate value
+        sext_imm_out    <= sext_imm_in;
+        
+        // Register
+        rs1_val_out     <= rs1_val_in;      // Register 1 output
+        rs2_val_out     <= rs2_val_in;      // Register 2 output
+        rd_addr_out     <= rd_addr_in;      // Write Back address
+        reg_write_out   <= reg_write_in;    // RegWrite
+        
+        // funct3
+        funct3_out      <= funct3_in;
+        
+        // ALU
+        ALUop_out       <= ALUop_in;
+
+        // ALU src A and B
+        ALUsrcA_out     <= ALUsrcA_in;
+        ALUsrcB_out     <= ALUsrcB_in;
+        
+        // WriteBack mux
+        WBsel_out       <= WBsel_in;
+        
+        // Memory
+        MEMread_out     <= MEMread_in;
+        MEMwrite_out    <= MEMwrite_in;
+        
+        // Branching and Jumping
+        Branch_out      <= Branch_in;
+        Jump_out        <= Jump_in;
+        Jalr_out        <= Jalr_in;        
     end
 
 endmodule
