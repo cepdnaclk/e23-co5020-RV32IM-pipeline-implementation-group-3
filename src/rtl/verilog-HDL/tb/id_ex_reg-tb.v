@@ -1,4 +1,6 @@
 
+// Testbench for id_ex_reg module
+
 module id_ex_reg_tb;
     reg clk;
     reg [31:0] pc_in, sext_imm_in, rs1_val_in, rs2_val_in;
@@ -6,10 +8,10 @@ module id_ex_reg_tb;
     reg [2:0] funct3_in;
     reg reg_write_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in;
 
-    reg [31:0] pc_out, sext_imm_out, rs1_val_out, rs2_val_out;
-    reg [4:0] rd_addr_out, ALUop_out;
-    reg [2:0] funct3_out;
-    reg reg_write_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out;
+    wire [31:0] pc_out, sext_imm_out, rs1_val_out, rs2_val_out;
+    wire [4:0] rd_addr_out, ALUop_out;
+    wire [2:0] funct3_out;
+    wire reg_write_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out;
 
     id_ex_reg test_id_ex_reg (
         clk,
@@ -111,7 +113,11 @@ module id_ex_reg_tb;
 
         $display("Testing completed.");
 
+        $finish;
+
 
     end
 
     always #5 clk = ~clk;
+
+endmodule

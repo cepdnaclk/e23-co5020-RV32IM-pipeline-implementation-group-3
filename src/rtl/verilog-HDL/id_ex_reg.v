@@ -1,5 +1,5 @@
 
-
+// id_ex_register module
 
 module id_ex_reg(
     clk,
@@ -66,3 +66,5 @@ always @(posedge clk) begin
         Jalr_out <= Jalr_in;        
     end
 end
+
+endmodule
