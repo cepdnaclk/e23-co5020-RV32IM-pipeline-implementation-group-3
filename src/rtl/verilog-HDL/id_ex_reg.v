@@ -65,6 +65,5 @@ always @(posedge clk) begin
         Jump_out <= Jump_in;
         Jalr_out <= Jalr_in;        
     end
-end
 
 endmodule

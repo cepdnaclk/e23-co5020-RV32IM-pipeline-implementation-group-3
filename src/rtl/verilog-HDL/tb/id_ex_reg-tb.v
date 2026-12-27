@@ -72,44 +72,18 @@ module id_ex_reg_tb;
         Jalr_in = 0;
     
         $display("Inputs initialized.");
+        $display("pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in);
 
         $display("Printing outputs before clock edge...");
-        $display("pc_out: %h", pc_out);
-        $display("sext_imm_out: %h", sext_imm_out);
-        $display("rs1_val_out: %h", rs1_val_out);
-        $display("rs2_val_out: %h", rs2_val_out);
-        $display("rd_addr_out: %b", rd_addr_out);
-        $display("funct3_out: %b", funct3_out);
-        $display("reg_write_out: %b", reg_write_out);
-        $display("ALUop_out: %b", ALUop_out);
-        $display("ALUsrcA_out: %b", ALUsrcA_out);
-        $display("ALUsrcB_out: %b", ALUsrcB_out);
-        $display("WBsel_out: %b", WBsel_out);
-        $display("MEMread_out: %b", MEMread_out);
-        $display("MEMwrite_out: %b", MEMwrite_out);
-        $display("Branch_out: %b", Branch_out);
-        $display("Jump_out: %b", Jump_out);
-        $display("Jalr_out: %b", Jalr_out);
+        $display("pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out);
 
         #10;
 
         $display("Printing outputs after clock edge...");
-        $display("pc_out: %h", pc_out);
-        $display("sext_imm_out: %h", sext_imm_out);
-        $display("rs1_val_out: %h", rs1_val_out);
-        $display("rs2_val_out: %h", rs2_val_out);
-        $display("rd_addr_out: %b", rd_addr_out);
-        $display("funct3_out: %b", funct3_out);
-        $display("reg_write_out: %b", reg_write_out);
-        $display("ALUop_out: %b", ALUop_out);
-        $display("ALUsrcA_out: %b", ALUsrcA_out);
-        $display("ALUsrcB_out: %b", ALUsrcB_out);
-        $display("WBsel_out: %b", WBsel_out);
-        $display("MEMread_out: %b", MEMread_out);
-        $display("MEMwrite_out: %b", MEMwrite_out);
-        $display("Branch_out: %b", Branch_out);
-        $display("Jump_out: %b", Jump_out);
-        $display("Jalr_out: %b", Jalr_out);
+        $display("pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out);
 
         $display("Changing inputs...");
         pc_in = 32'h11111111;
@@ -129,25 +103,20 @@ module id_ex_reg_tb;
         Jump_in = 1;
         Jalr_in = 1;
 
+        $display("Inputs changed.");
+        $display("pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in);
+
+        $display("Printing outputs before clock edge...");
+        $display("pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out);
+
+
         #10;
 
-        $display("Printing outputs after changing inputs...");
-        $display("pc_out: %h", pc_out);
-        $display("sext_imm_out: %h", sext_imm_out);
-        $display("rs1_val_out: %h", rs1_val_out);
-        $display("rs2_val_out: %h", rs2_val_out);
-        $display("rd_addr_out: %b", rd_addr_out);
-        $display("funct3_out: %b", funct3_out);
-        $display("reg_write_out: %b", reg_write_out);
-        $display("ALUop_out: %b", ALUop_out);
-        $display("ALUsrcA_out: %b", ALUsrcA_out);
-        $display("ALUsrcB_out: %b", ALUsrcB_out);
-        $display("WBsel_out: %b", WBsel_out);
-        $display("MEMread_out: %b", MEMread_out);
-        $display("MEMwrite_out: %b", MEMwrite_out);
-        $display("Branch_out: %b", Branch_out);
-        $display("Jump_out: %b", Jump_out);
-        $display("Jalr_out: %b", Jalr_out);
+        $display("Printing outputs after clock edge...");
+        $display("pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out");
+        $display("%h, %h, %h, %h %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b", pc_out, sext_imm_out, rs1_val_out, rs2_val_out, rd_addr_out, funct3_out, reg_write_out, ALUop_out, ALUsrcA_out, ALUsrcB_out, WBsel_out, MEMread_out, MEMwrite_out, Branch_out, Jump_out, Jalr_out);
 
         $display("Testing completed.");
 
