@@ -111,6 +111,44 @@ module id_ex_reg_tb;
         $display("Jump_out: %b", Jump_out);
         $display("Jalr_out: %b", Jalr_out);
 
+        $display("Changing inputs...");
+        pc_in = 32'h11111111;
+        sext_imm_in = 32'h11111111;
+        rs1_val_in = 32'h11111111;
+        rs2_val_in = 32'h11111111;
+        rd_addr_in = 5'b11111;
+        funct3_in = 3'b011;
+        reg_write_in = 1;
+        ALUop_in = 5'b01110;
+        ALUsrcA_in = 1;
+        ALUsrcB_in = 1;
+        WBsel_in = 1;
+        MEMread_in = 1;
+        MEMwrite_in = 1;
+        Branch_in = 1;
+        Jump_in = 1;
+        Jalr_in = 1;
+
+        #10;
+
+        $display("Printing outputs after changing inputs...");
+        $display("pc_out: %h", pc_out);
+        $display("sext_imm_out: %h", sext_imm_out);
+        $display("rs1_val_out: %h", rs1_val_out);
+        $display("rs2_val_out: %h", rs2_val_out);
+        $display("rd_addr_out: %b", rd_addr_out);
+        $display("funct3_out: %b", funct3_out);
+        $display("reg_write_out: %b", reg_write_out);
+        $display("ALUop_out: %b", ALUop_out);
+        $display("ALUsrcA_out: %b", ALUsrcA_out);
+        $display("ALUsrcB_out: %b", ALUsrcB_out);
+        $display("WBsel_out: %b", WBsel_out);
+        $display("MEMread_out: %b", MEMread_out);
+        $display("MEMwrite_out: %b", MEMwrite_out);
+        $display("Branch_out: %b", Branch_out);
+        $display("Jump_out: %b", Jump_out);
+        $display("Jalr_out: %b", Jalr_out);
+
         $display("Testing completed.");
 
         $finish;
