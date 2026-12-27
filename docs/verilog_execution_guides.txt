@@ -1,0 +1,8 @@
+
+
+
+id_ex_reg file testing:
+    // running from root
+
+    iverilog -o programs/test_benches/id_ex_test.vvp src/rtl/verilog-HDL/id_ex_reg.v src/rtl/verilog-HDL/tb/id_ex_reg-tb.v
+    vvp programs/test_benches/id_ex_test.vvp 
