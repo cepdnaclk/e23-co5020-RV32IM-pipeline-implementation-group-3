@@ -41,6 +41,7 @@ module id_ex_reg(
     always @(posedge clk) begin
 
         if (rst) begin
+            // Reset all outputs to zero
             pc_out          <= 32'b0;
             sext_imm_out    <= 32'b0;
             rs1_val_out     <= 32'b0;
