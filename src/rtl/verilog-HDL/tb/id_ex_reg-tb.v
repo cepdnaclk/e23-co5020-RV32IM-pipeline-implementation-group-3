@@ -4,6 +4,7 @@ module id_ex_reg_tb;
 
     // Clock
     reg         clk;
+    reg         rst;
 
     // Inputs
     reg     [31:0]  pc_in;
@@ -43,6 +44,7 @@ module id_ex_reg_tb;
 
     id_ex_reg test_id_ex_reg (
         .clk           (clk),
+        .rst           (rst),
         .pc_in         (pc_in),
         .sext_imm_in   (sext_imm_in),
         .rs1_val_in    (rs1_val_in),
@@ -82,27 +84,28 @@ module id_ex_reg_tb;
         $display("Initializing inputs...");
 
         clk          = 0;
-        pc_in        = 32'h00000000;
-        sext_imm_in  = 32'h00000000;
-        rs1_val_in   = 32'h00000000;
-        rs2_val_in   = 32'h00000000;
-        rd_addr_in   = 5'b00000;
-        funct3_in    = 3'b000;
-        reg_write_in = 0;
-        ALUop_in     = 5'b00000;
-        ALUsrcA_in   = 0;
-        ALUsrcB_in   = 0;
-        WBsel_in     = 0;
-        MEMread_in   = 0;
-        MEMwrite_in  = 0;
-        Branch_in    = 0;
-        Jump_in      = 0;
-        Jalr_in      = 0;
+        rst          = 1;
+        // pc_in        = 32'h00000001;
+        // sext_imm_in  = 32'h00000000;
+        // rs1_val_in   = 32'h00000000;
+        // rs2_val_in   = 32'h00000000;
+        // rd_addr_in   = 5'b00000;
+        // funct3_in    = 3'b000;
+        // reg_write_in = 0;
+        // ALUop_in     = 5'b00000;
+        // ALUsrcA_in   = 0;
+        // ALUsrcB_in   = 0;
+        // WBsel_in     = 0;
+        // MEMread_in   = 0;
+        // MEMwrite_in  = 0;
+        // Branch_in    = 0;
+        // Jump_in      = 0;
+        // Jalr_in      = 0;
 
         $display("Inputs initialized.");
         $display("pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in");
-        $display("%h, %h, %h, %h, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b",
-                 pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in,
+        $display("%b,%h, %h, %h, %h, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b",
+                 rst, pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in,
                  reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in,
                  MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in);
 
@@ -124,6 +127,7 @@ module id_ex_reg_tb;
 
         $display("Changing inputs...");
 
+        rst          = 0;
         pc_in        = 32'h11111111;
         sext_imm_in  = 32'h11111111;
         rs1_val_in   = 32'h11111111;
@@ -142,9 +146,9 @@ module id_ex_reg_tb;
         Jalr_in      = 1'b1;
 
         $display("Inputs changed.");
-        $display("pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in");
-        $display("%h, %h, %h, %h, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b",
-                 pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in,
+        $display("rst, pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in, reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in, MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in");
+        $display("%b, %h, %h, %h, %h, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b, %b",
+                 rst, pc_in, sext_imm_in, rs1_val_in, rs2_val_in, rd_addr_in, funct3_in,
                  reg_write_in, ALUop_in, ALUsrcA_in, ALUsrcB_in, WBsel_in,
                  MEMread_in, MEMwrite_in, Branch_in, Jump_in, Jalr_in);
 
