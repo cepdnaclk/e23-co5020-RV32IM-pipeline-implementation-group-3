@@ -13,7 +13,7 @@ module id_ex_reg(
     input   wire    [4:0]   ALUop_in,
     input   wire            ALUsrcA_in,
     input   wire            ALUsrcB_in,
-    input   wire            WBsel_in,
+    input   wire    [1:0]   WBsel_in,
     input   wire            MEMread_in,
     input   wire            MEMwrite_in,
     input   wire            Branch_in,
@@ -30,7 +30,7 @@ module id_ex_reg(
     output reg      [4:0]   ALUop_out,
     output reg              ALUsrcA_out,
     output reg              ALUsrcB_out,
-    output reg              WBsel_out,
+    output reg      [1:0]   WBsel_out,
     output reg              MEMread_out,
     output reg              MEMwrite_out,
     output reg              Branch_out,
@@ -51,7 +51,7 @@ module id_ex_reg(
             ALUop_out       <= 5'b0;
             ALUsrcA_out     <= 1'b0;
             ALUsrcB_out     <= 1'b0;
-            WBsel_out       <= 1'b0;
+            WBsel_out       <= 2'b0;
             MEMread_out     <= 1'b0;
             MEMwrite_out    <= 1'b0;
             Branch_out      <= 1'b0;
